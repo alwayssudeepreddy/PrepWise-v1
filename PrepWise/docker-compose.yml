@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: prepwise-db
+    environment:
+      POSTGRES_DB: prepwise
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 2108
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d prepwise"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: always
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: prepwise-app
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: prepwise
+      DB_USERNAME: postgres
+      DB_PASSWORD: 2108
+      JWT_SECRET: 9a8b7c6d5e4f3g2h1i0j9k8l7m6n5o4p3q2r1s0t9u8v7w6x5y4z3a2b1c0d9e8f
+      JWT_EXPIRATION: 86400000
+    restart: on-failure
+
+volumes:
+  db-data:
+    driver: local

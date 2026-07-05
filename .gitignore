@@ -1,0 +1,19 @@
+# Backend patterns
+PrepWise/target/
+PrepWise/application-local.properties
+PrepWise/application-prod.properties
+PrepWise/*.log
+PrepWise/*.class
+
+# Frontend patterns
+PrepWise-Frontend/node_modules/
+PrepWise-Frontend/dist/
+PrepWise-Frontend/.env
+PrepWise-Frontend/*.log
+
+# General IDE & System files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
